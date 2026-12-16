@@ -108,7 +108,7 @@ export default async function PublicBookingPage({ params }: { params: Promise<{ 
               <div key={s.id} className="group rounded-2xl border border-[#C5A059]/20 bg-[#1C160D] p-10 shadow-[0_16px_40px_-12px_rgba(20,14,5,0.45)] transition-all duration-500 hover:-translate-y-1 hover:bg-[#0C0C0C]">
                 <div className="mb-8 text-[#D4B46A] transition-transform duration-500 group-hover:scale-110 group-hover:text-[#E8CC8A]"><Sparkles size={40} /></div>
                 <h3 className="font-display text-2xl font-medium text-[#F6EEDB] group-hover:text-white">{s.name}</h3>
-                <p className="mt-4 min-h-[48px] text-sm leading-relaxed text-[#CFC2A3] group-hover:text-gray-400">{s.description || "Layanan profesional dari bisnis ini."}</p>
+                <p className="mt-4 min-h-[48px] font-display text-base leading-relaxed text-[#CFC2A3] group-hover:text-gray-400">{s.description || "Layanan profesional dari bisnis ini."}</p>
                 <div className="mt-8 flex items-center justify-between border-t border-[#C5A059]/20 pt-6 group-hover:border-white/10">
                   <span className="font-bold text-[#D4B46A] group-hover:text-[#E8CC8A]">{s.price != null ? `Rp ${Number(s.price).toLocaleString("id-ID")}` : "Hubungi bisnis"}</span>
                   <span className="text-xs uppercase tracking-widest text-[#B9A57A] group-hover:text-gray-400">{s.duration_minutes} Menit</span>
