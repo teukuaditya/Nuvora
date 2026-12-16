@@ -86,7 +86,7 @@ export default async function PublicBookingPage({ params }: { params: Promise<{ 
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#C5A059]">Layanan</p>
               <h2 className="mt-3 font-display text-5xl leading-tight">Layanan <span className="italic">Unggulan</span></h2>
             </div>
-            <p className="max-w-md text-base leading-relaxed text-[#3F3B37]">Pilih layanan yang tersedia dan lanjutkan booking di waktu yang paling sesuai.</p>
+            <p className="max-w-md text-base font-medium leading-relaxed text-[#2E2B28]">Pilih layanan yang tersedia dan lanjutkan booking di waktu yang paling sesuai.</p>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {(services ?? []).length === 0 ? (
