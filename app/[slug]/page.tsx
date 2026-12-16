@@ -90,9 +90,18 @@ export default async function PublicBookingPage({ params }: { params: Promise<{ 
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {(services ?? []).length === 0 ? (
-              <div className="rounded-2xl border border-[#E8E3DA] bg-[#FAFAF7] p-10 text-center md:col-span-2 lg:col-span-3">
-                <p className="font-display text-2xl font-medium text-[#1A1A1A]">Belum ada layanan aktif</p>
-                <p className="mt-2 font-display text-lg text-[#5C5C57]">Layanan yang tersedia akan tampil di sini.</p>
+              <div className="relative overflow-hidden rounded-2xl border border-[#E8E3DA] bg-[#FAFAF7] px-8 py-14 text-center md:col-span-2 lg:col-span-3">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(197,160,89,0.14),transparent_55%)]" />
+                <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full border border-[#C5A059]/10" />
+                <div className="absolute -bottom-8 -left-8 h-24 w-24 rounded-full border border-[#C5A059]/10" />
+                <div className="relative">
+                  <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-[#C5A059]/30 bg-[#C5A059]/10 text-[#C5A059]">
+                    <Sparkles size={24} />
+                  </div>
+                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#C5A059]">Segera Hadir</p>
+                  <p className="mt-3 font-display text-3xl font-medium text-[#1A1A1A]">Belum ada layanan aktif</p>
+                  <p className="mx-auto mt-3 max-w-md font-display text-lg leading-relaxed text-[#5C5C57]">Layanan yang tersedia akan tampil di sini. Silakan cek kembali dalam waktu dekat.</p>
+                </div>
               </div>
             ) : (services ?? []).map((s) => (
               <div key={s.id} className="group rounded-2xl border border-gray-100 bg-white p-10 transition-all duration-500 hover:bg-[#0C0C0C]">
