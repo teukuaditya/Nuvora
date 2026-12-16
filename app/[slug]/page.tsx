@@ -92,7 +92,7 @@ export default async function PublicBookingPage({ params }: { params: Promise<{ 
             {(services ?? []).length === 0 ? (
               <div className="rounded-2xl border border-[#E8E3DA] bg-[#FAFAF7] p-10 text-center md:col-span-2 lg:col-span-3">
                 <p className="font-display text-2xl font-medium text-[#1A1A1A]">Belum ada layanan aktif</p>
-                <p className="mt-2 text-sm text-[#6B665F]">Layanan yang tersedia akan tampil di sini.</p>
+                <p className="mt-2 font-display text-lg text-[#5C5C57]">Layanan yang tersedia akan tampil di sini.</p>
               </div>
             ) : (services ?? []).map((s) => (
               <div key={s.id} className="group rounded-2xl border border-gray-100 bg-white p-10 transition-all duration-500 hover:bg-[#0C0C0C]">
