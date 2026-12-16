@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
-import { MapPin, Phone, Scissors, Clock, ArrowRight } from "lucide-react";
+import { MapPin, Phone, Store, Sparkles, Clock, ArrowRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import BookingForm from "./booking-form";
 
@@ -32,8 +32,8 @@ export default async function PublicBookingPage({ params }: { params: Promise<{ 
       <nav className="fixed top-0 z-50 w-full border-b border-white/5 bg-black/85 backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
           <div className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded bg-[#C5A059] text-black"><Scissors size={20} /></div>
-            <span className="font-display text-2xl font-semibold tracking-tight text-white">Nuvora</span>
+            <div className="flex h-10 w-10 items-center justify-center rounded bg-[#C5A059] text-black"><Store size={20} /></div>
+            <span className="font-display text-2xl font-semibold tracking-tight text-white">{business.name}</span>
           </div>
           <a href="#booking" className="rounded bg-[#C5A059] px-6 py-2.5 text-sm font-bold uppercase tracking-widest text-black transition hover:bg-white">Book Now</a>
         </div>
@@ -96,7 +96,7 @@ export default async function PublicBookingPage({ params }: { params: Promise<{ 
               </div>
             ) : (services ?? []).map((s) => (
               <div key={s.id} className="group rounded-2xl border border-gray-100 bg-white p-10 transition-all duration-500 hover:bg-[#0C0C0C]">
-                <div className="mb-8 text-[#C5A059] transition-transform duration-500 group-hover:scale-110"><Scissors size={40} /></div>
+                <div className="mb-8 text-[#C5A059] transition-transform duration-500 group-hover:scale-110"><Sparkles size={40} /></div>
                 <h3 className="font-display text-2xl font-medium group-hover:text-white">{s.name}</h3>
                 <p className="mt-4 min-h-[48px] text-sm leading-relaxed text-gray-500 group-hover:text-gray-400">{s.description || "Layanan profesional dari bisnis ini."}</p>
                 <div className="mt-8 flex items-center justify-between border-t border-gray-100 pt-6 group-hover:border-white/10">
