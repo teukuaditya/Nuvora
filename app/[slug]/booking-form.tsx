@@ -82,7 +82,7 @@ export default function BookingForm({ businessId, timezone, services }: { busine
     </div>
   );
 
-  const inputClass = "w-full rounded-xl border border-[#B9965A]/35 bg-[#FBF6EA] px-5 py-4 text-sm text-[#1A1408] outline-none transition focus:border-[#7A5920] focus:ring-2 focus:ring-[#7A5920]/15";
+  const inputClass = "w-full rounded-xl border border-[#B9965A]/35 bg-[#FBF6EA] px-5 py-4 text-sm text-[#1A1408] placeholder:text-[#8A7758] outline-none transition focus:border-[#7A5920] focus:ring-2 focus:ring-[#7A5920]/15 [color-scheme:light]";
 
   return (
     <div className="space-y-8 font-display">

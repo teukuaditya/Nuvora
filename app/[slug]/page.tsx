@@ -132,7 +132,7 @@ export default async function PublicBookingPage({ params }: { params: Promise<{ 
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl border border-[#B8892E]/40 bg-[linear-gradient(180deg,#D8B45A_0%,#C79A3F_100%)] p-8 text-[#1A1408] shadow-2xl sm:p-10">
+          <div className="relative overflow-hidden rounded-2xl border border-[#B8892E]/40 bg-[linear-gradient(180deg,#D8B45A_0%,#C79A3F_100%)] p-8 text-[#1A1408] shadow-2xl [color-scheme:light] sm:p-10">
             <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#7A5920] via-[#F3D98A] to-[#7A5920]" />
             <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
             <div className="relative mb-8 border-b border-[#7A5920]/25 pb-6">
