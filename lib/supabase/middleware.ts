@@ -26,7 +26,12 @@ export async function updateSession(request: NextRequest) {
   );
 
   // Penting: jangan hapus getUser() ini; ini menyegarkan sesi auth.
-  await supabase.auth.getUser();
+  // Batas waktu agar request tidak menggantung lama saat Supabase tidak terjangkau.
+  const getUser = supabase.auth.getUser().catch(() => undefined);
+  await Promise.race([
+    getUser,
+    new Promise<undefined>((resolve) => setTimeout(resolve, 3000)),
+  ]);
 
   return supabaseResponse;
 }

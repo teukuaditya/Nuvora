@@ -31,7 +31,10 @@ export async function daftar(formData: FormData) {
 
   // Jika email confirmation aktif, sesi bisa belum ada.
   if (!data.session) {
-    redirect("/login?message=Cek%20email%20kamu%20untuk%20konfirmasi%20akun");
+    redirect(
+      "/login?message=" +
+        encodeURIComponent("Cek email Anda untuk konfirmasi akun."),
+    );
   }
 
   redirect("/onboarding");

@@ -36,7 +36,7 @@ export function CopyBookingLink({ bookingPath }: { bookingPath: string }) {
         href={bookingPath}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-br from-primary-dark to-primary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-amber-200/50 transition-all duration-300 active:scale-95 dark:shadow-none"
+        className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-br from-primary-dark to-primary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-all duration-300 active:scale-95 dark:shadow-none"
       >
         <ExternalLink size={16} />
         Buka halaman

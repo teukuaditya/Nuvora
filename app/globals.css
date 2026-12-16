@@ -9,28 +9,28 @@
   --surface-alt: #f8f5f0;
   --muted: #71717a;
   --border: #e7e5e4;
-  --primary: #d4a373;
-  --primary-dark: #9c6644;
-  --primary-light: #e6c3a1;
-  --primary-soft: #f4ebe2;
-  --accent: #d4a373;
-  --accent-soft: #f4ebe2;
-  --gold: #d4a373;
-  --now: #d4a373;
+  --primary: #C96B3C;
+  --primary-dark: #A84F25;
+  --primary-light: #E89A6D;
+  --primary-soft: #FBF0E9;
+  --accent: #C96B3C;
+  --accent-soft: #FBF0E9;
+  --gold: #C96B3C;
+  --now: #C96B3C;
   --sidebar: #ffffff;
   --sidebar-foreground: #1a1a1a;
   --sidebar-muted: #78716c;
-  --sidebar-active: #f8f5f0;
+  --sidebar-active: #FBF3EE;
   --sidebar-border: #f5f5f4;
-  --brand: #d4a373;
-  --brand-dark: #9c6644;
-  --brand-soft: #f4ebe2;
+  --brand: #C96B3C;
+  --brand-dark: #A84F25;
+  --brand-soft: #FBF0E9;
   --tinta: #1a1a1a;
   --porselen: #ffffff;
   --putih: #ffffff;
   --garis: #e7e5e4;
   --merah-tiang: #ef4444;
-  --biru-tiang: #d4a373;
+  --biru-tiang: #C96B3C;
 }
 
 .dark {
@@ -40,28 +40,28 @@
   --surface-alt: #292524;
   --muted: #a8a29e;
   --border: #292524;
-  --primary: #d4a373;
-  --primary-dark: #9c6644;
-  --primary-light: #e6c3a1;
-  --primary-soft: rgba(212, 163, 115, 0.14);
-  --accent: #d4a373;
-  --accent-soft: rgba(212, 163, 115, 0.14);
-  --gold: #d4a373;
-  --now: #d4a373;
+  --primary: #C96B3C;
+  --primary-dark: #A84F25;
+  --primary-light: #E89A6D;
+  --primary-soft: rgba(201, 107, 60, 0.14);
+  --accent: #C96B3C;
+  --accent-soft: rgba(201, 107, 60, 0.14);
+  --gold: #C96B3C;
+  --now: #C96B3C;
   --sidebar: #1c1917;
   --sidebar-foreground: #f5f5f4;
   --sidebar-muted: #a8a29e;
-  --sidebar-active: rgba(212, 163, 115, 0.14);
+  --sidebar-active: rgba(201, 107, 60, 0.14);
   --sidebar-border: #292524;
-  --brand: #d4a373;
-  --brand-dark: #9c6644;
-  --brand-soft: rgba(212, 163, 115, 0.14);
+  --brand: #C96B3C;
+  --brand-dark: #A84F25;
+  --brand-soft: rgba(201, 107, 60, 0.14);
   --tinta: #f5f5f4;
   --porselen: #141210;
   --putih: #1c1917;
   --garis: #292524;
   --merah-tiang: #f87171;
-  --biru-tiang: #d4a373;
+  --biru-tiang: #C96B3C;
 }
 
 @theme inline {

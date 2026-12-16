@@ -108,7 +108,7 @@ export default async function DashboardPage() {
           <div className="flex items-center gap-3">
             <div className="hidden text-right sm:block">
               <p className="text-sm font-bold text-foreground">{business.name}</p>
-              <p className="text-[10px] font-bold uppercase text-amber-600">Pemilik</p>
+              <p className="text-[10px] font-bold uppercase text-primary-dark dark:text-primary">Pemilik</p>
             </div>
             <div className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-stone-100 font-bold text-stone-700 dark:border-border dark:bg-surface-alt dark:text-foreground">
               {business.name.trim().charAt(0).toUpperCase()}
@@ -124,13 +124,13 @@ export default async function DashboardPage() {
 
       <div className="mx-auto max-w-7xl p-6 md:p-10">
         <div className="mb-10">
-          <h1 className="mb-1 text-3xl font-extrabold text-stone-800 dark:text-foreground">Selamat datang, <span className="text-amber-700 dark:text-primary">{business.name}</span></h1>
+          <h1 className="mb-1 text-3xl font-extrabold text-stone-800 dark:text-foreground">Selamat datang, <span className="text-primary-dark dark:text-primary">{business.name}</span></h1>
           <p className="text-sm text-stone-500 dark:text-muted">{fmtDateLong(business.timezone)}</p>
         </div>
 
         <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: CalendarDays, iconWrap: "bg-amber-50 text-amber-600 dark:bg-primary-soft dark:text-primary", label: "Booking Hari Ini", value: String(todayBookings.length), sub: "Jadwal pada hari ini" },
+            { icon: CalendarDays, iconWrap: "bg-primary-soft text-primary-dark dark:bg-primary-soft dark:text-primary", label: "Booking Hari Ini", value: String(todayBookings.length), sub: "Jadwal pada hari ini" },
             { icon: Banknote, iconWrap: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-300", label: "Pendapatan Hari Ini", value: `Rp ${todayRevenue.toLocaleString("id-ID")}`, sub: "Estimasi hari ini" },
             { icon: Scissors, iconWrap: "bg-stone-100 text-stone-600 dark:bg-surface-alt dark:text-muted", label: "Layanan Aktif", value: String(activeServices), sub: "Tersedia di publik" },
             { icon: Users2, iconWrap: "bg-stone-100 text-stone-600 dark:bg-surface-alt dark:text-muted", label: "Total Pelanggan", value: String(totalCustomers), sub: "Basis data pelanggan" },
@@ -154,7 +154,7 @@ export default async function DashboardPage() {
             <div className="rounded-[2.5rem] border border-stone-100 bg-white p-8 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] dark:border-border dark:bg-surface">
               <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
                 <div className="flex items-center gap-6">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-amber-50 text-amber-600 dark:bg-primary-soft dark:text-primary"><Globe size={30} /></div>
+                  <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-primary-soft text-primary-dark dark:bg-primary-soft dark:text-primary"><Globe size={30} /></div>
                   <div>
                     <p className="mb-1 text-xs font-bold uppercase tracking-widest text-stone-400 dark:text-muted">Link booking publik</p>
                     <p className="text-xl font-bold text-stone-800 dark:text-foreground">nuvora.id{bookingPath}</p>
@@ -190,10 +190,10 @@ export default async function DashboardPage() {
                             <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-stone-100 bg-white font-bold text-stone-700 dark:border-border dark:bg-surface dark:text-foreground">{b.customer_name.trim().charAt(0).toUpperCase()}</div>
                             <div>
                               <h4 className="font-bold text-stone-800 dark:text-foreground">{b.customer_name}</h4>
-                              <p className="text-xs font-semibold text-amber-600 dark:text-primary">{serviceName || "Layanan"}</p>
+                              <p className="text-xs font-semibold text-primary-dark dark:text-primary">{serviceName || "Layanan"}</p>
                             </div>
                           </div>
-                          <span className="inline-flex w-fit rounded-full bg-amber-100 px-4 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-700 dark:bg-primary-soft dark:text-primary">
+                          <span className="inline-flex w-fit rounded-full bg-primary-soft px-4 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-primary-dark dark:bg-primary-soft dark:text-primary">
                             {STATUS_LABEL[b.status] ?? b.status}
                           </span>
                         </div>
@@ -209,12 +209,12 @@ export default async function DashboardPage() {
             <div className="rounded-[2.5rem] border border-stone-100 bg-white p-8 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] dark:border-border dark:bg-surface">
               <h3 className="mb-6 text-lg font-bold text-stone-800 dark:text-foreground">Aksi cepat</h3>
               <div className="space-y-3">
-                <Link href="/dashboard/layanan" className="group flex w-full items-center gap-4 rounded-2xl border border-stone-100 p-4 text-left transition-all duration-300 hover:border-amber-200 hover:bg-stone-50 dark:border-border dark:hover:border-primary/30 dark:hover:bg-surface-alt">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-stone-100 text-stone-600 transition-all group-hover:bg-amber-50 group-hover:text-amber-600 dark:bg-surface-alt dark:text-muted dark:group-hover:bg-primary-soft dark:group-hover:text-primary"><Plus size={18} /></div>
+                <Link href="/dashboard/layanan" className="group flex w-full items-center gap-4 rounded-2xl border border-stone-100 p-4 text-left transition-all duration-300 hover:border-primary/30 hover:bg-stone-50 dark:border-border dark:hover:border-primary/30 dark:hover:bg-surface-alt">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-stone-100 text-stone-600 transition-all group-hover:bg-primary-soft group-hover:text-primary-dark dark:bg-surface-alt dark:text-muted dark:group-hover:bg-primary-soft dark:group-hover:text-primary"><Plus size={18} /></div>
                   <span className="text-sm font-bold text-stone-700 dark:text-foreground">Tambah layanan</span>
                 </Link>
-                <Link href="/dashboard/jam-buka" className="group flex w-full items-center gap-4 rounded-2xl border border-stone-100 p-4 text-left transition-all duration-300 hover:border-amber-200 hover:bg-stone-50 dark:border-border dark:hover:border-primary/30 dark:hover:bg-surface-alt">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-stone-100 text-stone-600 transition-all group-hover:bg-amber-50 group-hover:text-amber-600 dark:bg-surface-alt dark:text-muted dark:group-hover:bg-primary-soft dark:group-hover:text-primary"><CalendarClock size={18} /></div>
+                <Link href="/dashboard/jam-buka" className="group flex w-full items-center gap-4 rounded-2xl border border-stone-100 p-4 text-left transition-all duration-300 hover:border-primary/30 hover:bg-stone-50 dark:border-border dark:hover:border-primary/30 dark:hover:bg-surface-alt">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-stone-100 text-stone-600 transition-all group-hover:bg-primary-soft group-hover:text-primary-dark dark:bg-surface-alt dark:text-muted dark:group-hover:bg-primary-soft dark:group-hover:text-primary"><CalendarClock size={18} /></div>
                   <span className="text-sm font-bold text-stone-700 dark:text-foreground">Atur jam buka</span>
                 </Link>
               </div>
@@ -250,7 +250,7 @@ export default async function DashboardPage() {
         </div>
       </div>
 
-      <div className="pointer-events-none fixed bottom-0 right-0 -z-10 h-[500px] w-[500px] rounded-full bg-amber-100/30 blur-[150px] dark:bg-primary/5" />
+      <div className="pointer-events-none fixed bottom-0 right-0 -z-10 h-[500px] w-[500px] rounded-full bg-primary/10 blur-[150px] dark:bg-primary/5" />
     </main>
   );
 }
