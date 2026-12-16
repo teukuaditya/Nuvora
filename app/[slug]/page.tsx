@@ -27,7 +27,7 @@ export default async function PublicBookingPage({ params }: { params: Promise<{ 
 
   return (
     <main className="min-h-screen bg-[#D8B45A] text-[#0C0C0C] font-sans">
-      <style>{`@import url('https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700&display=swap'); .font-display{font-family:Gambetta,serif;}`}</style>
+      <style>{`@import url('https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700&display=swap'); .font-display{font-family:Gambetta,serif;} #booking-card input,#booking-card select,#booking-card textarea{color:#1A1408 !important;background-color:#F3E7BF !important;-webkit-text-fill-color:#1A1408 !important;} #booking-card input::placeholder,#booking-card textarea::placeholder{color:#7A6540 !important;-webkit-text-fill-color:#7A6540 !important;} #booking-card input:-webkit-autofill,#booking-card input:-webkit-autofill:hover,#booking-card input:-webkit-autofill:focus,#booking-card select:-webkit-autofill,#booking-card textarea:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #F3E7BF inset !important;-webkit-text-fill-color:#1A1408 !important;}`}</style>
 
       <nav className="fixed top-0 z-50 w-full border-b border-white/5 bg-black/85 backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
@@ -132,7 +132,7 @@ export default async function PublicBookingPage({ params }: { params: Promise<{ 
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl border border-[#B8892E]/40 bg-[linear-gradient(180deg,#D8B45A_0%,#C79A3F_100%)] p-8 text-[#1A1408] shadow-2xl [color-scheme:light] sm:p-10">
+          <div id="booking-card" className="relative overflow-hidden rounded-2xl border border-[#B8892E]/40 bg-[linear-gradient(180deg,#D8B45A_0%,#C79A3F_100%)] p-8 text-[#1A1408] shadow-2xl [color-scheme:light] sm:p-10">
             <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#7A5920] via-[#F3D98A] to-[#7A5920]" />
             <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
             <div className="relative mb-8 border-b border-[#7A5920]/25 pb-6">
