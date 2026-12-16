@@ -26,7 +26,7 @@ export default async function PublicBookingPage({ params }: { params: Promise<{ 
     .order("created_at", { ascending: true });
 
   return (
-    <main className="min-h-screen bg-[#F5F5F0] text-[#0C0C0C] font-sans">
+    <main className="min-h-screen bg-[#D8B45A] text-[#0C0C0C] font-sans">
       <style>{`@import url('https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700&display=swap'); .font-display{font-family:Gambetta,serif;}`}</style>
 
       <nav className="fixed top-0 z-50 w-full border-b border-white/5 bg-black/85 backdrop-blur-md">
