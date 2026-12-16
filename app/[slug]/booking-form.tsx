@@ -57,7 +57,7 @@ export default function BookingForm({ businessId, timezone, services }: { busine
     });
   }
 
-  if (services.length === 0) return <p className="rounded-xl border border-dashed border-gray-200 bg-gray-50 p-6 text-sm text-gray-500">Belum ada layanan yang tersedia.</p>;
+  if (services.length === 0) return <p className="rounded-xl border border-dashed border-[#D8D2C8] bg-[#FAFAF7] p-6 font-display text-base text-[#5C5C57]">Belum ada layanan yang tersedia.</p>;
   function resetForm() {
     setSuccess(null);
     setError(null);
@@ -70,7 +70,7 @@ export default function BookingForm({ businessId, timezone, services }: { busine
   }
 
   if (success) return (
-    <div className="rounded-2xl border border-[#C5A059]/30 bg-[#C5A059]/10 p-8 text-[#0C0C0C]">
+    <div className="rounded-2xl border border-[#C5A059]/30 bg-[#C5A059]/10 p-8 font-display text-[#0C0C0C]">
       <div className="flex items-center gap-3 text-[#8E6E36]">
         <CheckCircle2 size={24} />
         <p className="text-lg font-bold">Booking tercatat</p>
@@ -85,7 +85,7 @@ export default function BookingForm({ businessId, timezone, services }: { busine
   const inputClass = "w-full rounded-xl border border-gray-200 bg-gray-50 px-5 py-4 text-sm text-[#0C0C0C] outline-none transition focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/20";
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 font-display">
       <div>
         <label className="mb-3 block text-xs font-bold uppercase tracking-widest text-gray-400">Pilih Layanan</label>
         <select value={serviceId} onChange={(e) => { setServiceId(e.target.value); setSlots([]); setSelectedSlot(null); setSlotsLoaded(false); }} className={inputClass}>
