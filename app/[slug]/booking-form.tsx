@@ -82,7 +82,7 @@ export default function BookingForm({ businessId, timezone, services }: { busine
     </div>
   );
 
-  const inputClass = "w-full rounded-xl border border-gray-200 bg-gray-50 px-5 py-4 text-sm text-[#0C0C0C] outline-none transition focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/20";
+  const inputClass = "w-full rounded-xl border border-[#B9965A]/35 bg-[#FBF6EA] px-5 py-4 text-sm text-[#1A1408] outline-none transition focus:border-[#7A5920] focus:ring-2 focus:ring-[#7A5920]/15";
 
   return (
     <div className="space-y-8 font-display">
@@ -116,7 +116,7 @@ export default function BookingForm({ businessId, timezone, services }: { busine
                 const label = formatTime(slot.startsAt, timezone);
                 const active = selectedSlot?.startsAt === slot.startsAt;
                 return (
-                  <button key={slot.startsAt} type="button" onClick={() => setSelectedSlot(slot)} className={`rounded-xl border px-3 py-3 text-sm font-semibold transition ${active ? "border-[#C5A059] bg-[#C5A059] text-black" : "border-gray-200 bg-white text-gray-700 hover:border-[#C5A059]/50 hover:bg-[#C5A059]/5"}`}>
+                  <button key={slot.startsAt} type="button" onClick={() => setSelectedSlot(slot)} className={`rounded-xl border px-3 py-3 text-sm font-semibold transition ${active ? "border-[#7A5920] bg-[#7A5920] text-[#FBF6EA]" : "border-[#B9965A]/35 bg-[#FBF6EA] text-[#3D2E12] hover:border-[#7A5920]/50 hover:bg-[#F3E8C8]"}`}>
                     {label}
                   </button>
                 );
@@ -127,8 +127,8 @@ export default function BookingForm({ businessId, timezone, services }: { busine
       ) : null}
 
       {selectedSlot ? (
-        <div className="space-y-5 rounded-2xl border border-gray-200 bg-gray-50 p-6">
-          <div className="rounded-xl bg-white px-4 py-3 text-sm font-semibold text-gray-700 shadow-sm">
+        <div className="space-y-5 rounded-2xl border border-[#B9965A]/30 bg-[#EEDCA8] p-6">
+          <div className="rounded-xl bg-[#FBF6EA] px-4 py-3 text-sm font-semibold text-[#3D2E12] shadow-sm">
             Jadwal dipilih: <span className="text-[#8E6E36]">{formatTime(selectedSlot.startsAt, timezone)} - {formatTime(selectedSlot.endsAt, timezone)}</span>
           </div>
           <label className="block"><span className="mb-2 block text-xs font-bold uppercase tracking-widest text-[#5A4216]">Nama</span><input value={name} onChange={(e) => setName(e.target.value)} className={inputClass} placeholder="Nama lengkap" required spellCheck={false} /></label>
@@ -136,7 +136,7 @@ export default function BookingForm({ businessId, timezone, services }: { busine
             <label className="block"><span className="mb-2 block text-xs font-bold uppercase tracking-widest text-[#5A4216]">Email</span><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} placeholder="email@contoh.com" /></label>
             <label className="block"><span className="mb-2 block text-xs font-bold uppercase tracking-widest text-[#5A4216]">Nomor WhatsApp</span><input value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} placeholder="08xxxxxxxxxx" spellCheck={false} /></label>
           </div>
-          {error ? <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">{error}</p> : null}
+          {error ? <p className="rounded-xl bg-red-100/80 px-4 py-3 text-sm text-red-700">{error}</p> : null}
           <button type="button" onClick={submit} disabled={submitting || !name || (!email && !phone)} className="w-full rounded-xl bg-gradient-to-r from-[#C5A059] to-[#8E6E36] px-4 py-4 text-sm font-bold uppercase tracking-widest text-black transition hover:brightness-105 active:scale-[0.99] disabled:opacity-50">
             {submitting ? "Menyimpan..." : "Konfirmasi Booking"}
           </button>
