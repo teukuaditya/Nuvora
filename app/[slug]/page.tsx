@@ -79,38 +79,39 @@ export default async function PublicBookingPage({ params }: { params: Promise<{ 
         </div>
       </header>
 
-      <section id="services" className="flex min-h-screen items-center bg-white py-24">
-        <div className="mx-auto w-full max-w-7xl px-6">
+      <section id="services" className="relative flex min-h-screen items-center overflow-hidden bg-[linear-gradient(180deg,#D8B45A_0%,#C79A3F_100%)] py-24 text-[#1A1408]">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,244,214,0.35),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(122,89,32,0.12),transparent_30%)]" />
+        <div className="relative mx-auto w-full max-w-7xl px-6">
           <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#C5A059]">Layanan</p>
-              <h2 className="mt-3 font-display text-5xl leading-tight">Layanan <span className="italic">Unggulan</span></h2>
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#5C4012]">Layanan</p>
+              <h2 className="mt-3 font-display text-5xl leading-tight">Layanan <span className="italic text-[#5C4012]">Unggulan</span></h2>
             </div>
-            <p className="max-w-md font-display text-lg leading-relaxed text-[#3F3B37]">Pilih layanan yang tersedia dan lanjutkan booking di waktu yang paling sesuai.</p>
+            <p className="max-w-md font-display text-lg leading-relaxed text-[#3D2E12]">Pilih layanan yang tersedia dan lanjutkan booking di waktu yang paling sesuai.</p>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {(services ?? []).length === 0 ? (
-              <div className="relative overflow-hidden rounded-2xl border border-[#E8E3DA] bg-[#FAFAF7] px-8 py-14 text-center md:col-span-2 lg:col-span-3">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(197,160,89,0.14),transparent_55%)]" />
-                <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full border border-[#C5A059]/10" />
-                <div className="absolute -bottom-8 -left-8 h-24 w-24 rounded-full border border-[#C5A059]/10" />
+              <div className="relative overflow-hidden rounded-2xl border border-[#8A6530]/20 bg-[#FBF6EA] px-8 py-14 text-center shadow-[0_12px_40px_-12px_rgba(60,40,10,0.25)] md:col-span-2 lg:col-span-3">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(197,160,89,0.18),transparent_55%)]" />
+                <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full border border-[#C5A059]/15" />
+                <div className="absolute -bottom-8 -left-8 h-24 w-24 rounded-full border border-[#C5A059]/15" />
                 <div className="relative">
-                  <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-[#C5A059]/30 bg-[#C5A059]/10 text-[#C5A059]">
+                  <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-[#C5A059]/30 bg-[#C5A059]/10 text-[#8E6E36]">
                     <Sparkles size={24} />
                   </div>
-                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#C5A059]">Segera Hadir</p>
-                  <p className="mt-3 font-display text-3xl font-medium text-[#1A1A1A]">Belum ada layanan aktif</p>
-                  <p className="mx-auto mt-3 max-w-md font-display text-lg leading-relaxed text-[#5C5C57]">Layanan yang tersedia akan tampil di sini. Silakan cek kembali dalam waktu dekat.</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#8E6E36]">Segera Hadir</p>
+                  <p className="mt-3 font-display text-3xl font-medium text-[#1A1408]">Belum ada layanan aktif</p>
+                  <p className="mx-auto mt-3 max-w-md font-display text-lg leading-relaxed text-[#5A4A2E]">Layanan yang tersedia akan tampil di sini. Silakan cek kembali dalam waktu dekat.</p>
                 </div>
               </div>
             ) : (services ?? []).map((s) => (
-              <div key={s.id} className="group rounded-2xl border border-gray-100 bg-white p-10 transition-all duration-500 hover:bg-[#0C0C0C]">
-                <div className="mb-8 text-[#C5A059] transition-transform duration-500 group-hover:scale-110"><Sparkles size={40} /></div>
-                <h3 className="font-display text-2xl font-medium group-hover:text-white">{s.name}</h3>
-                <p className="mt-4 min-h-[48px] text-sm leading-relaxed text-gray-500 group-hover:text-gray-400">{s.description || "Layanan profesional dari bisnis ini."}</p>
-                <div className="mt-8 flex items-center justify-between border-t border-gray-100 pt-6 group-hover:border-white/10">
-                  <span className="font-bold text-[#C5A059]">{s.price != null ? `Rp ${Number(s.price).toLocaleString("id-ID")}` : "Hubungi bisnis"}</span>
-                  <span className="text-xs uppercase tracking-widest text-gray-400">{s.duration_minutes} Menit</span>
+              <div key={s.id} className="group rounded-2xl border border-[#8A6530]/15 bg-[#FBF6EA] p-10 shadow-[0_12px_40px_-12px_rgba(60,40,10,0.25)] transition-all duration-500 hover:-translate-y-1 hover:bg-[#0C0C0C]">
+                <div className="mb-8 text-[#8E6E36] transition-transform duration-500 group-hover:scale-110 group-hover:text-[#C5A059]"><Sparkles size={40} /></div>
+                <h3 className="font-display text-2xl font-medium text-[#1A1408] group-hover:text-white">{s.name}</h3>
+                <p className="mt-4 min-h-[48px] text-sm leading-relaxed text-[#5A4A2E] group-hover:text-gray-400">{s.description || "Layanan profesional dari bisnis ini."}</p>
+                <div className="mt-8 flex items-center justify-between border-t border-[#C5A059]/20 pt-6 group-hover:border-white/10">
+                  <span className="font-bold text-[#8E6E36] group-hover:text-[#C5A059]">{s.price != null ? `Rp ${Number(s.price).toLocaleString("id-ID")}` : "Hubungi bisnis"}</span>
+                  <span className="text-xs uppercase tracking-widest text-[#6B572F] group-hover:text-gray-400">{s.duration_minutes} Menit</span>
                 </div>
               </div>
             ))}
