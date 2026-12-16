@@ -111,6 +111,12 @@ body {
   border-color: var(--border);
 }
 
+input,
+textarea,
+select {
+  color: var(--foreground);
+}
+
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
@@ -126,6 +132,6 @@ select:-webkit-autofill:active {
   -webkit-box-shadow: 0 0 0 1000px var(--surface-alt) inset !important;
   box-shadow: 0 0 0 1000px var(--surface-alt) inset !important;
   -webkit-text-fill-color: var(--foreground) !important;
-  caret-color: var(--foreground);
+  caret-color: var(--foreground) !important;
   transition: background-color 9999s ease-in-out 0s;
 }
