@@ -87,16 +87,16 @@ export default function BookingForm({ businessId, timezone, services }: { busine
   return (
     <div className="space-y-8 font-display">
       <div>
-        <label className="mb-3 block text-xs font-bold uppercase tracking-widest text-[#6B572F]">Pilih Layanan</label>
+        <label className="mb-3 block text-xs font-bold uppercase tracking-widest text-[#5A4216]">Pilih Layanan</label>
         <select value={serviceId} onChange={(e) => { setServiceId(e.target.value); setSlots([]); setSelectedSlot(null); setSlotsLoaded(false); }} className={inputClass}>
           {services.map((s) => <option key={s.id} value={s.id}>{s.name} · {s.duration_minutes} Menit{s.price != null ? ` · Rp ${Number(s.price).toLocaleString("id-ID")}` : ""}</option>)}
         </select>
-        {selectedService?.description ? <p className="mt-2 text-xs italic text-[#6B572F]">{selectedService.description}</p> : null}
+        {selectedService?.description ? <p className="mt-2 text-xs italic text-[#5A4216]">{selectedService.description}</p> : null}
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
         <label className="block">
-          <span className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#6B572F]"><Calendar size={14} className="text-[#C5A059]" />Tanggal</span>
+          <span className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#5A4216]"><Calendar size={14} className="text-[#C5A059]" />Tanggal</span>
           <input type="date" value={date} onChange={(e) => { setDate(e.target.value); setSlots([]); setSelectedSlot(null); setSlotsLoaded(false); }} className={inputClass} />
         </label>
         <div className="flex items-end">
@@ -110,7 +110,7 @@ export default function BookingForm({ businessId, timezone, services }: { busine
       {slotsLoaded ? (
         slots.length > 0 ? (
           <div>
-            <p className="mb-3 text-xs font-bold uppercase tracking-widest text-[#6B572F]">Jam Tersedia</p>
+            <p className="mb-3 text-xs font-bold uppercase tracking-widest text-[#5A4216]">Jam Tersedia</p>
             <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
               {slots.map((slot) => {
                 const label = formatTime(slot.startsAt, timezone);
@@ -131,16 +131,16 @@ export default function BookingForm({ businessId, timezone, services }: { busine
           <div className="rounded-xl bg-white px-4 py-3 text-sm font-semibold text-gray-700 shadow-sm">
             Jadwal dipilih: <span className="text-[#8E6E36]">{formatTime(selectedSlot.startsAt, timezone)} - {formatTime(selectedSlot.endsAt, timezone)}</span>
           </div>
-          <label className="block"><span className="mb-2 block text-xs font-bold uppercase tracking-widest text-[#6B572F]">Nama</span><input value={name} onChange={(e) => setName(e.target.value)} className={inputClass} placeholder="Nama lengkap" required spellCheck={false} /></label>
+          <label className="block"><span className="mb-2 block text-xs font-bold uppercase tracking-widest text-[#5A4216]">Nama</span><input value={name} onChange={(e) => setName(e.target.value)} className={inputClass} placeholder="Nama lengkap" required spellCheck={false} /></label>
           <div className="grid gap-5 sm:grid-cols-2">
-            <label className="block"><span className="mb-2 block text-xs font-bold uppercase tracking-widest text-[#6B572F]">Email</span><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} placeholder="email@contoh.com" /></label>
-            <label className="block"><span className="mb-2 block text-xs font-bold uppercase tracking-widest text-[#6B572F]">Nomor WhatsApp</span><input value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} placeholder="08xxxxxxxxxx" spellCheck={false} /></label>
+            <label className="block"><span className="mb-2 block text-xs font-bold uppercase tracking-widest text-[#5A4216]">Email</span><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} placeholder="email@contoh.com" /></label>
+            <label className="block"><span className="mb-2 block text-xs font-bold uppercase tracking-widest text-[#5A4216]">Nomor WhatsApp</span><input value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} placeholder="08xxxxxxxxxx" spellCheck={false} /></label>
           </div>
           {error ? <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">{error}</p> : null}
           <button type="button" onClick={submit} disabled={submitting || !name || (!email && !phone)} className="w-full rounded-xl bg-gradient-to-r from-[#C5A059] to-[#8E6E36] px-4 py-4 text-sm font-bold uppercase tracking-widest text-black transition hover:brightness-105 active:scale-[0.99] disabled:opacity-50">
             {submitting ? "Menyimpan..." : "Konfirmasi Booking"}
           </button>
-          <p className="text-center text-[11px] uppercase tracking-widest text-[#6B572F]">Isi email atau nomor WhatsApp agar konfirmasi bisa dikirim.</p>
+          <p className="text-center text-[11px] uppercase tracking-widest text-[#5A4216]">Isi email atau nomor WhatsApp agar konfirmasi bisa dikirim.</p>
         </div>
       ) : null}
     </div>

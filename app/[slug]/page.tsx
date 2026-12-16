@@ -131,13 +131,13 @@ export default async function PublicBookingPage({ params }: { params: Promise<{ 
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl border border-[#C5A059]/40 bg-[#E6D3A3] p-8 text-[#0C0C0C] shadow-2xl sm:p-10">
-            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#8E6E36] via-[#F2E3B8] to-[#8E6E36]" />
-            <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-white/20 blur-2xl" />
-            <div className="relative mb-8 border-b border-[#B9965A]/30 pb-6">
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#7A5A24]">Booking Online</p>
-              <h3 className="mt-2 font-display text-3xl font-medium text-[#1A1A1A]">Pilih Jadwal <span className="italic text-[#7A5A24]">Anda</span></h3>
-              <p className="mt-2 font-display text-base text-[#4A3F2A]">Lengkapi detail di bawah untuk mengamankan slot Anda.</p>
+          <div className="relative overflow-hidden rounded-2xl border border-[#B8892E]/40 bg-[linear-gradient(180deg,#D8B45A_0%,#C79A3F_100%)] p-8 text-[#1A1408] shadow-2xl sm:p-10">
+            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#7A5920] via-[#F3D98A] to-[#7A5920]" />
+            <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
+            <div className="relative mb-8 border-b border-[#7A5920]/25 pb-6">
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#5C4012]">Booking Online</p>
+              <h3 className="mt-2 font-display text-3xl font-medium text-[#1A1408]">Pilih Jadwal <span className="italic text-[#5C4012]">Anda</span></h3>
+              <p className="mt-2 font-display text-base text-[#3D2E12]">Lengkapi detail di bawah untuk mengamankan slot Anda.</p>
             </div>
             <div className="relative">
               <BookingForm businessId={business.id} timezone={business.timezone} services={services ?? []} />
