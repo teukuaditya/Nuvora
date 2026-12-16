@@ -131,10 +131,10 @@ export default function BookingForm({ businessId, timezone, services }: { busine
           <div className="rounded-xl bg-white px-4 py-3 text-sm font-semibold text-gray-700 shadow-sm">
             Jadwal dipilih: <span className="text-[#8E6E36]">{formatTime(selectedSlot.startsAt, timezone)} - {formatTime(selectedSlot.endsAt, timezone)}</span>
           </div>
-          <label className="block"><span className="mb-2 block text-xs font-bold uppercase tracking-widest text-gray-400">Nama</span><input value={name} onChange={(e) => setName(e.target.value)} className={inputClass} placeholder="Nama lengkap" required /></label>
+          <label className="block"><span className="mb-2 block text-xs font-bold uppercase tracking-widest text-gray-400">Nama</span><input value={name} onChange={(e) => setName(e.target.value)} className={inputClass} placeholder="Nama lengkap" required spellCheck={false} /></label>
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="block"><span className="mb-2 block text-xs font-bold uppercase tracking-widest text-gray-400">Email</span><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} placeholder="email@contoh.com" /></label>
-            <label className="block"><span className="mb-2 block text-xs font-bold uppercase tracking-widest text-gray-400">Nomor WhatsApp</span><input value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} placeholder="08xxxxxxxxxx" /></label>
+            <label className="block"><span className="mb-2 block text-xs font-bold uppercase tracking-widest text-gray-400">Nomor WhatsApp</span><input value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} placeholder="08xxxxxxxxxx" spellCheck={false} /></label>
           </div>
           {error ? <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">{error}</p> : null}
           <button type="button" onClick={submit} disabled={submitting || !name || (!email && !phone)} className="w-full rounded-xl bg-gradient-to-r from-[#C5A059] to-[#8E6E36] px-4 py-4 text-sm font-bold uppercase tracking-widest text-black transition hover:brightness-105 active:scale-[0.99] disabled:opacity-50">

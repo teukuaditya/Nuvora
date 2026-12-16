@@ -57,7 +57,7 @@ export default async function JamBukaPage({ searchParams }: { searchParams: Prom
           <h2 className="font-display text-xl font-semibold text-foreground">Tanggal libur</h2>
           <form action={addClosedDate} className="mt-4 grid gap-4 sm:grid-cols-3">
             <label className="text-sm"><span className="mb-1.5 block font-medium">Tanggal</span><input name="date" type="date" required className="w-full rounded-xl border border-border bg-surface px-3 py-2.5" /></label>
-            <label className="text-sm sm:col-span-2"><span className="mb-1.5 block font-medium">Alasan (opsional)</span><input name="reason" className="w-full rounded-xl border border-border bg-surface px-3 py-2.5" placeholder="Libur nasional" /></label>
+            <label className="text-sm sm:col-span-2"><span className="mb-1.5 block font-medium">Alasan (opsional)</span><input name="reason" spellCheck={false} className="w-full rounded-xl border border-border bg-surface px-3 py-2.5" placeholder="Libur nasional" /></label>
             <div className="sm:col-span-3"><button type="submit" className="rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-white hover:opacity-90 dark:text-[#141a17]">Simpan tanggal libur</button></div>
           </form>
           <div className="mt-6 space-y-2">

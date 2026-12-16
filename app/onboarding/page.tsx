@@ -31,11 +31,11 @@ export default async function OnboardingPage({
         <form action={createBusiness} className="mt-6 space-y-4">
           <label className="block text-sm">
             <span className="mb-1.5 block font-medium">Nama bisnis</span>
-            <input name="name" type="text" required className="w-full rounded-xl border border-border px-3 py-2.5 outline-none focus:border-brand" placeholder="Barbershop Andi" />
+            <input name="name" type="text" required spellCheck={false} className="w-full rounded-xl border border-border px-3 py-2.5 outline-none focus:border-brand" placeholder="Barbershop Andi" />
           </label>
           <label className="block text-sm">
             <span className="mb-1.5 block font-medium">Slug link</span>
-            <input name="slug" type="text" className="w-full rounded-xl border border-border px-3 py-2.5 outline-none focus:border-brand" placeholder="barbershop-andi" />
+            <input name="slug" type="text" spellCheck={false} className="w-full rounded-xl border border-border px-3 py-2.5 outline-none focus:border-brand" placeholder="barbershop-andi" />
             <span className="mt-1 block text-xs text-muted">Huruf kecil, angka, tanda hubung. Kosongkan untuk dibuat otomatis.</span>
           </label>
           <label className="block text-sm">
