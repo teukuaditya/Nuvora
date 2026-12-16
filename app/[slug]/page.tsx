@@ -26,8 +26,8 @@ export default async function PublicBookingPage({ params }: { params: Promise<{ 
     .order("created_at", { ascending: true });
 
   return (
-    <main className="min-h-screen bg-[#F5F5F0] text-[#0C0C0C] [font-family:Satoshi,ui-sans-serif,system-ui,sans-serif]">
-      <style>{`@import url('https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700&f[]=satoshi@300,400,500,700&display=swap'); .font-display{font-family:Gambetta,serif;}`}</style>
+    <main className="min-h-screen bg-[#F5F5F0] text-[#0C0C0C] font-sans">
+      <style>{`@import url('https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700&display=swap'); .font-display{font-family:Gambetta,serif;}`}</style>
 
       <nav className="fixed top-0 z-50 w-full border-b border-white/5 bg-black/85 backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
@@ -86,7 +86,7 @@ export default async function PublicBookingPage({ params }: { params: Promise<{ 
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#C5A059]">Layanan</p>
               <h2 className="mt-3 font-display text-5xl leading-tight">Layanan <span className="italic">Unggulan</span></h2>
             </div>
-            <p className="max-w-sm text-[#5C5C57]">Pilih layanan yang tersedia dan lanjutkan booking di waktu yang paling sesuai.</p>
+            <p className="max-w-md text-base leading-relaxed text-[#3F3B37]">Pilih layanan yang tersedia dan lanjutkan booking di waktu yang paling sesuai.</p>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {(services ?? []).length === 0 ? (
