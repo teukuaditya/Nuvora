@@ -131,7 +131,9 @@ export default async function PublicBookingPage({ params }: { params: Promise<{ 
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white p-8 text-[#0C0C0C] shadow-2xl sm:p-10">
+          <div className="relative overflow-hidden rounded-2xl border border-[#E8E3DA] bg-[#FCFCFA] p-8 text-[#0C0C0C] shadow-2xl sm:p-10">
+            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#C5A059] via-[#E3C98A] to-[#C5A059]" />
+            <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#C5A059]/5 blur-2xl" />
             <BookingForm businessId={business.id} timezone={business.timezone} services={services ?? []} />
           </div>
         </div>
