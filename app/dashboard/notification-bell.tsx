@@ -30,34 +30,72 @@ export function NotificationBell({ businessId, initial }: { businessId: string; 
 
   useEffect(() => {
     const supabase = createClient();
+    const knownIds = new Set(initial.map((i) => i.id));
+    let lastCheck = new Date(Date.now() - 60_000).toISOString();
+
+    function pushNotif(notif: Notif) {
+      if (knownIds.has(notif.id)) return;
+      knownIds.add(notif.id);
+      setItems((prev) => {
+        if (prev.some((i) => i.id === notif.id)) return prev;
+        return [notif, ...prev].slice(0, 10);
+      });
+      setToast(notif);
+      if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
+        new Notification("Booking baru masuk", { body: notif.detail });
+      }
+      window.setTimeout(() => setToast((current) => (current?.id === notif.id ? null : current)), 5000);
+    }
+
+    async function pollNewBookings() {
+      const { data } = await supabase
+        .from("bookings")
+        .select("id, customer_name, starts_at, created_at")
+        .eq("business_id", businessId)
+        .gt("created_at", lastCheck)
+        .order("created_at", { ascending: true })
+        .limit(10);
+      lastCheck = new Date().toISOString();
+      const rows = data ?? [];
+      for (const row of rows) {
+        pushNotif({
+          id: row.id,
+          title: "Booking baru",
+          detail: `${row.customer_name || "Pelanggan"}${row.starts_at ? ` · ${fmtTime(row.starts_at)}` : ""}`,
+          at: row.created_at || new Date().toISOString(),
+          read: false,
+        });
+      }
+      if (rows.length > 0) router.refresh();
+    }
+
     const channel = supabase
       .channel(`bookings-notif-${businessId}`)
       .on(
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "bookings", filter: `business_id=eq.${businessId}` },
         (payload) => {
-          const row = payload.new as { id?: string; customer_name?: string; starts_at?: string; status?: string };
-          const notif: Notif = {
+          const row = payload.new as { id?: string; customer_name?: string; starts_at?: string; created_at?: string };
+          pushNotif({
             id: row.id || crypto.randomUUID(),
             title: "Booking baru",
             detail: `${row.customer_name || "Pelanggan"}${row.starts_at ? ` · ${fmtTime(row.starts_at)}` : ""}`,
-            at: new Date().toISOString(),
+            at: row.created_at || new Date().toISOString(),
             read: false,
-          };
-          setItems((prev) => [notif, ...prev].slice(0, 10));
-          setToast(notif);
-          if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
-            new Notification("Booking baru masuk", { body: notif.detail });
-          }
-          window.setTimeout(() => setToast((current) => (current?.id === notif.id ? null : current)), 4500);
+          });
           router.refresh();
         },
       )
       .subscribe();
 
+    const interval = window.setInterval(() => { void pollNewBookings(); }, 10000);
+    void pollNewBookings();
+
     return () => {
+      window.clearInterval(interval);
       supabase.removeChannel(channel);
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [businessId, router]);
 
   function markRead() {
