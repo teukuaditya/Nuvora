@@ -32,7 +32,7 @@ export default function Home() {
               <Link href="/daftar" className="rounded-xl bg-brand px-5 py-3 text-sm font-medium text-white hover:bg-brand-dark">
                 Buat link booking
               </Link>
-              <Link href="/login" className="rounded-xl border border-border bg-surface px-5 py-3 text-sm font-medium hover:bg-gray-50">
+              <Link href="/login" className="rounded-xl border border-border bg-surface px-5 py-3 text-sm font-medium text-foreground hover:bg-surface-alt">
                 Saya sudah punya akun
               </Link>
             </div>
