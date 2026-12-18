@@ -68,11 +68,11 @@ export default async function DaftarPage({
             <form action={daftar} className="mt-8 space-y-5">
               <label className="block text-sm">
                 <span className="mb-2 block font-semibold text-stone-700 dark:text-foreground">Email</span>
-                <input name="email" type="email" required className="w-full rounded-2xl border border-stone-200 bg-stone-50/50 px-4 py-3.5 text-foreground outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 dark:border-border dark:bg-background" autoComplete="email" placeholder="nama@bisnis.com" />
+                <input name="email" type="email" required className="w-full rounded-2xl border border-stone-200 bg-surface-alt/60 px-4 py-3.5 text-foreground outline-none transition focus:border-primary focus:bg-surface-alt focus:ring-4 focus:ring-primary/10 dark:border-border dark:bg-background dark:focus:bg-surface-alt" autoComplete="email" placeholder="nama@bisnis.com" />
               </label>
               <label className="block text-sm">
                 <span className="mb-2 block font-semibold text-stone-700 dark:text-foreground">Password</span>
-                <input name="password" type="password" required minLength={8} className="w-full rounded-2xl border border-stone-200 bg-stone-50/50 px-4 py-3.5 text-foreground outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 dark:border-border dark:bg-background" autoComplete="new-password" placeholder="Minimal 8 karakter" />
+                <input name="password" type="password" required minLength={8} className="w-full rounded-2xl border border-stone-200 bg-surface-alt/60 px-4 py-3.5 text-foreground outline-none transition focus:border-primary focus:bg-surface-alt focus:ring-4 focus:ring-primary/10 dark:border-border dark:bg-background dark:focus:bg-surface-alt" autoComplete="new-password" placeholder="Minimal 8 karakter" />
               </label>
               <button type="submit" className="w-full rounded-2xl bg-gradient-to-br from-primary-dark to-primary px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-amber-200/50 transition-all duration-300 hover:opacity-95 active:scale-[0.99] dark:shadow-none">
                 Buat akun
