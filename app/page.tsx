@@ -41,10 +41,10 @@ export default function Home() {
           <div className="rounded-3xl border border-border bg-surface p-6 shadow-sm">
             <div className="rounded-2xl bg-brand-soft p-5">
               <p className="text-xs font-semibold text-brand">CONTOH LINK BOOKING</p>
-              <p className="mt-2 text-lg font-semibold">nuvora.id/barbershop-andi</p>
+              <p className="mt-2 text-lg font-semibold">nuvora.id/bisnis-kamu</p>
               <div className="mt-4 space-y-3">
                 {[
-                  ["Pilih layanan", "Potong rambut · 30 menit"],
+                  ["Pilih layanan", "Konsultasi · 30 menit"],
                   ["Pilih jadwal", "Kamis, 10:00 WIB"],
                   ["Konfirmasi", "Pengingat otomatis terkirim"],
                 ].map(([title, desc]) => (

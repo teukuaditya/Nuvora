@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { connection } from "next/server";
-import { CalendarDays, Scissors, ShieldCheck, Sparkles } from "lucide-react";
+import { CalendarDays, Store, ShieldCheck, Sparkles } from "lucide-react";
 import { login } from "./actions";
 
 export const instant = false;
@@ -21,7 +21,7 @@ export default async function LoginPage({
         <div className="relative">
           <Link href="/" className="inline-flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-dark to-primary text-white shadow-lg shadow-black/20">
-              <Scissors size={22} />
+              <Store size={22} />
             </div>
             <span className="text-3xl font-extrabold tracking-tight">Nuvora</span>
           </Link>
@@ -53,7 +53,7 @@ export default async function LoginPage({
         <div className="w-full max-w-md">
           <div className="mb-8 lg:hidden">
             <Link href="/" className="inline-flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary-dark to-primary text-white"><Scissors size={20} /></div>
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary-dark to-primary text-white"><Store size={20} /></div>
               <span className="text-2xl font-extrabold tracking-tight text-stone-800 dark:text-foreground">Nuvora</span>
             </Link>
           </div>

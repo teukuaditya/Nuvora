@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
-import { Banknote, CalendarClock, CalendarDays, Check, ChevronRight, Globe, LogOut, Plus, Scissors, SlidersHorizontal, Users2 } from "lucide-react";
+import { Banknote, CalendarClock, CalendarDays, Check, ChevronRight, Globe, LogOut, Plus, Store, SlidersHorizontal, Users2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { CopyBookingLink } from "./copy-booking-link";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -132,7 +132,7 @@ export default async function DashboardPage() {
           {[
             { icon: CalendarDays, iconWrap: "bg-primary-soft text-primary-dark dark:bg-primary-soft dark:text-primary", label: "Booking Hari Ini", value: String(todayBookings.length), sub: "Jadwal pada hari ini" },
             { icon: Banknote, iconWrap: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-300", label: "Pendapatan Hari Ini", value: `Rp ${todayRevenue.toLocaleString("id-ID")}`, sub: "Estimasi hari ini" },
-            { icon: Scissors, iconWrap: "bg-stone-100 text-stone-600 dark:bg-surface-alt dark:text-muted", label: "Layanan Aktif", value: String(activeServices), sub: "Tersedia di publik" },
+            { icon: Store, iconWrap: "bg-stone-100 text-stone-600 dark:bg-surface-alt dark:text-muted", label: "Layanan Aktif", value: String(activeServices), sub: "Tersedia di publik" },
             { icon: Users2, iconWrap: "bg-stone-100 text-stone-600 dark:bg-surface-alt dark:text-muted", label: "Total Pelanggan", value: String(totalCustomers), sub: "Basis data pelanggan" },
           ].map((card) => {
             const Icon = card.icon;

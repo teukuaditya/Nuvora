@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Calendar, ChevronsUpDown, Clock, LayoutDashboard, ListTodo, LogOut, Menu, Scissors, X } from "lucide-react";
+import { Calendar, ChevronsUpDown, Clock, LayoutDashboard, ListTodo, LogOut, Menu, Store, X } from "lucide-react";
 
 const items = [
   { href: "/dashboard", label: "Ringkasan", icon: LayoutDashboard },
@@ -21,7 +21,7 @@ export function SidebarNav({ workspaceName, footer }: { workspaceName?: string; 
     <>
       <div className="flex items-center gap-3 p-8">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary-dark to-primary text-white shadow-lg shadow-stone-200/60 dark:shadow-none">
-          <Scissors size={20} />
+          <Store size={20} />
         </div>
         <span className="text-2xl font-extrabold tracking-tight text-stone-800 dark:text-foreground">Nuvora</span>
       </div>
@@ -76,7 +76,7 @@ export function SidebarNav({ workspaceName, footer }: { workspaceName?: string; 
 
       <div className="sticky top-0 z-40 flex h-20 items-center justify-between border-b border-stone-100 bg-white/80 px-5 backdrop-blur-md dark:border-border dark:bg-background/80 md:hidden">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary-dark to-primary text-white"><Scissors size={18} /></div>
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary-dark to-primary text-white"><Store size={18} /></div>
           <span className="text-lg font-extrabold tracking-tight text-stone-800 dark:text-foreground">Nuvora</span>
         </div>
         <button type="button" onClick={() => setMobileOpen(true)} className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stone-200 dark:border-border" aria-label="Buka menu">
