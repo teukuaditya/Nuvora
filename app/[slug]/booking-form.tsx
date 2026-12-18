@@ -6,6 +6,7 @@ import { createPublicBooking, getPublicSlots } from "./actions";
 
 type Service = { id: string; name: string; description: string | null; duration_minutes: number; price: number | null };
 type Slot = { startsAt: string; endsAt: string };
+type Receipt = { serviceName: string; date: string; time: string; customerName: string; email: string; phone: string; price: number | null; };
 
 function formatTime(iso: string, timeZone: string) {
   return new Intl.DateTimeFormat("id-ID", { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso));
@@ -32,6 +33,7 @@ export default function BookingForm({ businessId, timezone, services }: { busine
   const [phone, setPhone] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [loadingSlots, startLoadingSlots] = useTransition();
   const [submitting, startSubmitting] = useTransition();
 
@@ -52,6 +54,15 @@ export default function BookingForm({ businessId, timezone, services }: { busine
     startSubmitting(async () => {
       const result = await createPublicBooking({ businessId, serviceId: selectedService.id, customerName: name, customerEmail: email, customerPhone: phone, startsAt: selectedSlot.startsAt, endsAt: selectedSlot.endsAt });
       if (!result.ok) { setError(result.error || "Gagal membuat booking"); return; }
+      setReceipt({
+        serviceName: selectedService.name,
+        date,
+        time: `${formatTime(selectedSlot.startsAt, timezone)} - ${formatTime(selectedSlot.endsAt, timezone)} WIB`,
+        customerName: name,
+        email,
+        phone,
+        price: selectedService.price,
+      });
       setSuccess(`Booking berhasil untuk ${formatTime(selectedSlot.startsAt, timezone)}. Konfirmasi akan dikirim jika email diisi.`);
       setSlots([]); setSelectedSlot(null);
     });
@@ -60,6 +71,7 @@ export default function BookingForm({ businessId, timezone, services }: { busine
   if (services.length === 0) return <p className="rounded-xl border border-dashed border-[#D8D2C8] bg-[#FAFAF7] p-6 font-display text-base text-[#5C5C57]">Belum ada layanan yang tersedia.</p>;
   function resetForm() {
     setSuccess(null);
+    setReceipt(null);
     setError(null);
     setSelectedSlot(null);
     setSlots([]);
@@ -69,13 +81,31 @@ export default function BookingForm({ businessId, timezone, services }: { busine
     setPhone("");
   }
 
-  if (success) return (
-    <div className="rounded-2xl border border-[#C5A059]/30 bg-[#C5A059]/10 p-8 font-display text-[#0C0C0C]">
-      <div className="flex items-center gap-3 text-[#8E6E36]">
+  if (success && receipt) return (
+    <div className="rounded-2xl border border-[#8A6530]/25 bg-[#FBF6EA] p-8 font-display text-[#1A1408]">
+      <div className="flex items-center gap-3 text-[#7A5920]">
         <CheckCircle2 size={24} />
-        <p className="text-lg font-bold">Booking tercatat</p>
+        <p className="text-lg font-bold">Booking berhasil dicatat</p>
       </div>
-      <p className="mt-3 text-sm leading-relaxed text-gray-700">{success}</p>
+      <p className="mt-2 text-sm leading-relaxed text-[#5A4A2E]">Simpan bukti booking ini sebagai referensi kedatangan Anda.</p>
+
+      <div className="mt-6 overflow-hidden rounded-2xl border border-[#C5A059]/25 bg-[#F3E7BF]">
+        <div className="border-b border-dashed border-[#B9965A]/35 px-5 py-4">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#7A5A24]">Bukti Booking</p>
+          <p className="mt-2 text-2xl font-medium text-[#1A1408]">{receipt.serviceName}</p>
+        </div>
+        <div className="space-y-3 px-5 py-5 text-sm">
+          <div className="flex items-start justify-between gap-4"><span className="text-[#6B572F]">Nama</span><span className="text-right font-semibold text-[#1A1408]">{receipt.customerName}</span></div>
+          <div className="flex items-start justify-between gap-4"><span className="text-[#6B572F]">Tanggal</span><span className="text-right font-semibold text-[#1A1408]">{receipt.date}</span></div>
+          <div className="flex items-start justify-between gap-4"><span className="text-[#6B572F]">Waktu</span><span className="text-right font-semibold text-[#1A1408]">{receipt.time}</span></div>
+          {receipt.price != null ? <div className="flex items-start justify-between gap-4"><span className="text-[#6B572F]">Harga</span><span className="text-right font-semibold text-[#1A1408]">Rp {Number(receipt.price).toLocaleString("id-ID")}</span></div> : null}
+          {receipt.email ? <div className="flex items-start justify-between gap-4"><span className="text-[#6B572F]">Email</span><span className="text-right font-semibold text-[#1A1408]">{receipt.email}</span></div> : null}
+          {receipt.phone ? <div className="flex items-start justify-between gap-4"><span className="text-[#6B572F]">WhatsApp</span><span className="text-right font-semibold text-[#1A1408]">{receipt.phone}</span></div> : null}
+          <div className="flex items-start justify-between gap-4"><span className="text-[#6B572F]">Status</span><span className="rounded-full bg-[#D8B45A]/30 px-3 py-1 text-right text-xs font-bold uppercase tracking-wider text-[#6A4D14]">Tercatat</span></div>
+        </div>
+      </div>
+
+      <p className="mt-4 text-xs leading-relaxed text-[#6B572F]">{success}</p>
       <button type="button" onClick={resetForm} className="mt-6 inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#C5A059] to-[#8E6E36] px-5 py-3 text-sm font-bold uppercase tracking-widest text-black transition hover:brightness-105 active:scale-[0.99]">
         Buat booking lagi
       </button>
