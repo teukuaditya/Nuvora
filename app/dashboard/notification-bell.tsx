@@ -84,16 +84,19 @@ export function NotificationBell({ businessId, initial }: { businessId: string; 
         <Bell size={20} />
       </button>
 
-      {toast && !open ? (
-        <div className="absolute right-0 top-12 z-[60] w-80 rounded-2xl border border-primary/25 bg-white p-4 shadow-2xl ring-1 ring-primary/10 dark:border-primary/30 dark:bg-surface">
-          <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-dark dark:text-primary">
-              <Bell size={16} />
+      {toast ? (
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/35 px-4 backdrop-blur-[2px]" onClick={() => setToast(null)}>
+          <div className="w-full max-w-md rounded-[2rem] border border-primary/20 bg-white p-8 text-center shadow-2xl dark:bg-surface" onClick={(e) => e.stopPropagation()}>
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-soft text-primary-dark dark:text-primary">
+              <Bell size={28} />
             </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold uppercase tracking-wider text-primary-dark dark:text-primary">Booking baru masuk</p>
-              <p className="mt-1 text-sm font-semibold text-foreground">{toast.detail}</p>
-              <p className="mt-2 text-xs text-muted">Cek jadwal untuk detail booking.</p>
+            <p className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-primary-dark dark:text-primary">Notifikasi Booking</p>
+            <h3 className="mt-2 text-2xl font-extrabold text-foreground">Booking Baru Masuk</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted">{toast.detail}</p>
+            <p className="mt-2 text-xs text-muted">Data jadwal akan diperbarui otomatis.</p>
+            <div className="mt-6 flex items-center justify-center gap-3">
+              <button type="button" onClick={() => { setToast(null); setOpen(true); markRead(); }} className="rounded-2xl bg-primary px-5 py-3 text-sm font-bold text-[#1a1a1e] transition hover:bg-primary-dark hover:text-white">Lihat notifikasi</button>
+              <button type="button" onClick={() => setToast(null)} className="rounded-2xl border border-border px-5 py-3 text-sm font-semibold text-foreground hover:bg-surface-alt">Tutup</button>
             </div>
           </div>
         </div>

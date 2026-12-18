@@ -20,7 +20,13 @@ export function BookingsRealtime({ businessId }: { businessId: string }) {
       )
       .subscribe();
 
+    // Fallback polling agar data tetap masuk walau realtime belum aktif di Supabase.
+    const interval = window.setInterval(() => {
+      router.refresh();
+    }, 10000);
+
     return () => {
+      window.clearInterval(interval);
       supabase.removeChannel(channel);
     };
   }, [businessId, router]);
