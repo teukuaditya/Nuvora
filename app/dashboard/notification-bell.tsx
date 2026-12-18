@@ -46,6 +46,9 @@ export function NotificationBell({ businessId, initial }: { businessId: string; 
           };
           setItems((prev) => [notif, ...prev].slice(0, 10));
           setToast(notif);
+          if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
+            new Notification("Booking baru masuk", { body: notif.detail });
+          }
           window.setTimeout(() => setToast((current) => (current?.id === notif.id ? null : current)), 4500);
           router.refresh();
         },
@@ -65,7 +68,15 @@ export function NotificationBell({ businessId, initial }: { businessId: string; 
     <div className="relative">
       <button
         type="button"
-        onClick={() => { setOpen((v) => !v); if (!open) markRead(); }}
+        onClick={() => {
+          setOpen((v) => !v);
+          if (!open) {
+            markRead();
+            if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "default") {
+              void Notification.requestPermission();
+            }
+          }
+        }}
         className={`relative inline-flex h-10 w-10 items-center justify-center rounded-xl transition-colors hover:bg-stone-50 hover:text-stone-800 dark:hover:bg-surface-alt dark:hover:text-foreground ${unread > 0 ? "text-primary-dark dark:text-primary" : "text-stone-400"}`}
         aria-label="Notifikasi"
       >
