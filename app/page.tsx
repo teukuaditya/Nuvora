@@ -48,9 +48,9 @@ export default function Home() {
                   ["Pilih jadwal", "Kamis, 10:00 WIB"],
                   ["Konfirmasi", "Pengingat otomatis terkirim"],
                 ].map(([title, desc]) => (
-                  <div key={title} className="rounded-xl bg-white p-4">
-                    <p className="text-sm font-medium">{title}</p>
-                    <p className="text-sm text-muted">{desc}</p>
+                  <div key={title} className="rounded-xl border border-primary/10 bg-surface-alt p-4">
+                    <p className="text-sm font-semibold text-foreground">{title}</p>
+                    <p className="mt-0.5 text-sm text-foreground/70">{desc}</p>
                   </div>
                 ))}
               </div>
