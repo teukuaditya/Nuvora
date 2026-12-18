@@ -6,7 +6,7 @@ import { createPublicBooking, getPublicSlots } from "./actions";
 
 type Service = { id: string; name: string; description: string | null; duration_minutes: number; price: number | null };
 type Slot = { startsAt: string; endsAt: string };
-type Receipt = { serviceName: string; date: string; time: string; customerName: string; email: string; phone: string; price: number | null; };
+type Receipt = { serviceName: string; date: string; time: string; customerName: string; email: string; phone: string; price: number | null; manageToken?: string; };
 
 function formatTime(iso: string, timeZone: string) {
   return new Intl.DateTimeFormat("id-ID", { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso));
@@ -62,6 +62,7 @@ export default function BookingForm({ businessId, timezone, services }: { busine
         email,
         phone,
         price: selectedService.price,
+        manageToken: result.manageToken,
       });
       setSuccess(`Booking berhasil untuk ${formatTime(selectedSlot.startsAt, timezone)}. Konfirmasi akan dikirim jika email diisi.`);
       setSlots([]); setSelectedSlot(null);
@@ -89,7 +90,7 @@ export default function BookingForm({ businessId, timezone, services }: { busine
       </div>
       <p className="mt-2 text-sm leading-relaxed text-[#5A4A2E]">Simpan bukti booking ini sebagai referensi kedatangan Anda.</p>
 
-      <div className="mt-6 overflow-hidden rounded-2xl border border-[#C5A059]/25 bg-[#F3E7BF]">
+      <div id="booking-receipt" className="mt-6 overflow-hidden rounded-2xl border border-[#C5A059]/25 bg-[#F3E7BF]">
         <div className="border-b border-dashed border-[#B9965A]/35 px-5 py-4">
           <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#7A5A24]">Bukti Booking</p>
           <p className="mt-2 text-2xl font-medium text-[#1A1408]">{receipt.serviceName}</p>
@@ -106,9 +107,20 @@ export default function BookingForm({ businessId, timezone, services }: { busine
       </div>
 
       <p className="mt-4 text-xs leading-relaxed text-[#6B572F]">{success}</p>
-      <button type="button" onClick={resetForm} className="mt-6 inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#C5A059] to-[#8E6E36] px-5 py-3 text-sm font-bold uppercase tracking-widest text-black transition hover:brightness-105 active:scale-[0.99]">
-        Buat booking lagi
-      </button>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <button type="button" onClick={() => window.print()} className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#C5A059] to-[#8E6E36] px-5 py-3 text-sm font-bold uppercase tracking-widest text-black transition hover:brightness-105 active:scale-[0.99]">
+          Cetak / Simpan PDF
+        </button>
+        {receipt.manageToken ? (
+          <a href={`/booking/${receipt.manageToken}`} className="inline-flex items-center justify-center rounded-xl border border-[#8A6530]/35 bg-[#F3E7BF] px-5 py-3 text-sm font-bold uppercase tracking-widest text-[#5C4012] transition hover:bg-[#EEDCA8]">
+            Lihat bukti booking
+          </a>
+        ) : null}
+        <button type="button" onClick={resetForm} className="inline-flex items-center justify-center rounded-xl border border-[#8A6530]/25 px-5 py-3 text-sm font-semibold text-[#5C4012] transition hover:bg-[#F3E7BF]">
+          Buat booking lagi
+        </button>
+      </div>
+      {receipt.manageToken ? <p className="mt-3 text-xs text-[#6B572F]">Simpan link “Lihat bukti booking” agar bukti tetap bisa dibuka setelah halaman ditutup/refresh.</p> : null}
     </div>
   );
 

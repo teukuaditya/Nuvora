@@ -149,5 +149,5 @@ export async function createPublicBooking(input: {
     }
   }
 
-  return { ok: true as const, booking };
+  return { ok: true as const, booking, manageToken: booking?.manage_token as string | undefined };
 }
