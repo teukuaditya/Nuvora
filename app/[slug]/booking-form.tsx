@@ -82,6 +82,45 @@ export default function BookingForm({ businessId, timezone, services }: { busine
     setPhone("");
   }
 
+  function printReceipt() {
+    if (!receipt) return;
+    const win = window.open("", "_blank", "width=800,height=600");
+    if (!win) { window.print(); return; }
+    const rows = [
+      ["Nama", receipt.customerName],
+      ["Tanggal", receipt.date],
+      ["Waktu", receipt.time],
+      ...(receipt.price != null ? [["Harga", `Rp ${Number(receipt.price).toLocaleString("id-ID")}`]] : []),
+      ...(receipt.email ? [["Email", receipt.email]] : []),
+      ...(receipt.phone ? [["WhatsApp", receipt.phone]] : []),
+      ["Status", "Tercatat"],
+    ];
+    const html = `<!doctype html><html><head><meta charset="utf-8"/><title>Bukti Booking</title>
+      <style>
+        body{font-family:ui-sans-serif,system-ui,sans-serif;margin:0;padding:32px;color:#1A1408;background:#fff}
+        .card{max-width:720px;margin:0 auto;border:1px solid #D8C9A0;border-radius:20px;overflow:hidden}
+        .head{padding:24px;border-bottom:1px dashed #D8C9A0;background:#FBF6EA}
+        .label{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#7A5A24;margin:0 0 8px}
+        h1{margin:0;font-size:28px;font-weight:600}
+        .rows{padding:20px 24px}
+        .row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #EFE6CC;font-size:14px}
+        .row:last-child{border-bottom:none}
+        .k{color:#6B572F}.v{font-weight:600;text-align:right}
+        .foot{padding:0 24px 20px;font-size:12px;color:#6B572F}
+        @media print{body{padding:0}.card{border:none}}
+      </style></head><body>
+      <div class="card">
+        <div class="head"><p class="label">Bukti Booking</p><h1>${receipt.serviceName}</h1></div>
+        <div class="rows">${rows.map(([k,v]) => `<div class="row"><span class="k">${k}</span><span class="v">${String(v).replace(/</g,"&lt;")}</span></div>`).join("")}</div>
+        <p class="foot">Simpan bukti ini sebagai referensi kedatangan Anda.</p>
+      </div>
+      <script>window.onload=()=>{window.print();}</script>
+      </body></html>`;
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+  }
+
   if (success && receipt) return (
     <div className="rounded-2xl border border-[#8A6530]/25 bg-[#FBF6EA] p-8 font-display text-[#1A1408]">
       <div className="flex items-center gap-3 text-[#7A5920]">
@@ -108,7 +147,7 @@ export default function BookingForm({ businessId, timezone, services }: { busine
 
       <p className="mt-4 text-xs leading-relaxed text-[#6B572F]">{success}</p>
       <div className="mt-6 flex flex-wrap gap-3">
-        <button type="button" onClick={() => window.print()} className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#C5A059] to-[#8E6E36] px-5 py-3 text-sm font-bold uppercase tracking-widest text-black transition hover:brightness-105 active:scale-[0.99]">
+        <button type="button" onClick={printReceipt} className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#C5A059] to-[#8E6E36] px-5 py-3 text-sm font-bold uppercase tracking-widest text-black transition hover:brightness-105 active:scale-[0.99]">
           Cetak / Simpan PDF
         </button>
         {receipt.manageToken ? (
